@@ -3,10 +3,13 @@ import { AppModule } from './app.module';
 import { ValidationPipe, Version, VersioningType } from '@nestjs/common';
 import helmet from 'helmet';
 import { NestExpressApplication } from '@nestjs/platform-express';
+import { FileLogger } from './logger/file.logger';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
-    logger: ['debug', 'error', 'fatal', 'log', 'verbose', 'warn']
+    logger: new FileLogger({
+      logLevels: ['debug', 'error', 'fatal', 'log', 'verbose', 'warn']
+    })
   });
 
   app.set('trust proxy', 'loopback');

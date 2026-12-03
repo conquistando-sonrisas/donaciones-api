@@ -2,6 +2,8 @@ declare namespace NodeJS {
   interface ProcessEnv {
     // Servidor
     PORT?: string;
+    /** Ruta del archivo de logs, por defecto logs/app.log */
+    LOG_FILE?: string;
 
     // Base de datos
     DB_HOST: string;
