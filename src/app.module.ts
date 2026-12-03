@@ -44,7 +44,7 @@ import { ReportsRunnerCommand } from './commands/donaciones.command';
           RecurringDonacion,
           ActionToken
         ],
-        synchronize: true,
+        synchronize: false,
       }),
       inject: [ConfigService]
     }),

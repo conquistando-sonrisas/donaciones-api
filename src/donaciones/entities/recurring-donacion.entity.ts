@@ -25,7 +25,7 @@ export class RecurringDonacion {
   @Column()
   frequencyType: string;
 
-  @Column()
+  @Column({ type: 'double precision' })
   monto: number;
 
   @Column({ type: 'date', nullable: true })
