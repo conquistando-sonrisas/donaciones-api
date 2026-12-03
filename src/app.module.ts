@@ -54,7 +54,7 @@ import { ReportsRunnerCommand } from './commands/donaciones.command';
           host: config.getOrThrow<string>('EMAIL_HOST'),
           port: config.getOrThrow<number>('EMAIL_PORT'),
           tls: {
-            rejectUnauthorized: true,
+            rejectUnauthorized: false,
           },
           secure: config.getOrThrow<number>('EMAIL_PORT') === 465,
           auth: {
