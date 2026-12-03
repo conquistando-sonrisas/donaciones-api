@@ -1,5 +1,5 @@
 import { randomBytes } from "crypto";
-import { formatISO } from "date-fns";
+import { format as formatDate } from "date-fns";
 import { CommandRunner, SubCommand, Option } from "nest-commander";
 import { DonacionesService } from "src/donaciones/donaciones.service";
 import path from 'node:path'
@@ -14,7 +14,7 @@ import { finished } from "node:stream/promises";
 
 @SubCommand({
   name: 'reporte:generar',
-  description: 'Generación de reporte acerca de las donaciones del mes actual'
+  description: 'Generación de reporte acerca de las donaciones de un mes (por defecto, el actual)'
 })
 export class ReportesCommand extends CommandRunner {
 
@@ -27,8 +27,9 @@ export class ReportesCommand extends CommandRunner {
   }
 
   async run(passedParams: string[], options?: Record<string, any>) {
-    const donaciones = await this.donacionesService.getDonacionesOfCurrentMonth();
-    const date = formatISO(new Date(), { representation: 'date' })
+    const month: Date = options?.mes ?? new Date();
+    const donaciones = await this.donacionesService.getDonacionesOfMonth(month);
+    const date = formatDate(month, 'yyyy-MM')
     const randomStr = randomBytes(8).toString('hex');
     const filepath = path.join(process.cwd(), 'reportes');
 
@@ -54,7 +55,7 @@ export class ReportesCommand extends CommandRunner {
       const fiscal = donacion.donador.fiscal;
 
       csvStream.write({
-        nombre: `${donador.nombre} ${donador.apellidoPaterno} ${donador.apellidoMaterno}`,
+        nombre: `${donador.nombre} ${donador.apellidoPaterno} ${donador.apellidoMaterno ? donador.apellidoMaterno : ''}`.trim(),
         correo: donador.correo,
         telefono: donador.telefono ? donador.telefono : '',
         'tipo donacion': donacion.type === 'one-time' ? 'Única' : 'Mensual',
@@ -80,7 +81,7 @@ export class ReportesCommand extends CommandRunner {
     }
 
     csvStream.end();
-    await finished(csvStream);
+    await finished(writeStream);
 
     if (options?.enviar) {
       const res = await this.donacionesService.sendReportFile(
@@ -89,6 +90,19 @@ export class ReportesCommand extends CommandRunner {
       );
       console.log(res)
     }
+  }
+
+
+  @Option({
+    flags: '--mes <yyyy-mm>',
+    description: 'Mes del reporte, por ejemplo 2026-11. Por defecto, el mes actual'
+  })
+  parseMonth(value: string) {
+    const match = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(value);
+    if (!match) {
+      throw new Error(`Mes inválido "${value}", usa el formato YYYY-MM`);
+    }
+    return new Date(Number(match[1]), Number(match[2]) - 1, 1);
   }
 
 

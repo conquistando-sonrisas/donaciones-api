@@ -15,7 +15,7 @@ import { Donacion } from './entities/donacion.entity';
 import { MailerService } from '@nestjs-modules/mailer';
 import { RecurringDonacion } from './entities/recurring-donacion.entity';
 import { ActionToken } from './entities/action-token.entity';
-import { addHours, endOfMonth } from 'date-fns';
+import { addHours, endOfMonth, startOfMonth } from 'date-fns';
 import jsonwebtoken from 'jsonwebtoken'
 import { createReadStream, existsSync } from 'node:fs';
 import path, { basename } from 'node:path';
@@ -433,16 +433,15 @@ export class DonacionesService {
 
 
 
-  async getDonacionesOfCurrentMonth() {
-    const currDate = new Date();
+  async getDonacionesOfMonth(month: Date) {
     const donaciones = await this.donacionesRepository.createQueryBuilder('d')
       .where(
-        'd.createdAt >= :start', { start: new Date(currDate.getFullYear(), currDate.getMonth(), 1) }
+        'd.createdAt >= :start', { start: startOfMonth(month) }
       )
       .leftJoinAndSelect('d.donador', 'donador')
       .leftJoinAndSelect('donador.fiscal', 'fiscal')
       .andWhere(
-        'd.createdAt <= :end', { end: endOfMonth(currDate) }
+        'd.createdAt <= :end', { end: endOfMonth(month) }
       )
       .orderBy('d.createdAt', 'ASC')
       .getMany();
