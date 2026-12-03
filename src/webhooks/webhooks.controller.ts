@@ -50,7 +50,7 @@ export class WebhooksController {
 
 
     if (body.type === 'subscription_preapproval') {
-      const mercadoPagoPreapprovalId = body.id.toString();
+      const mercadoPagoPreapprovalId = body.data.id;
       const existingRecurringDonacion = await this.donacionesService.getRecurringDonacionByMercadoPagoId(mercadoPagoPreapprovalId);
 
       if (existingRecurringDonacion.length > 0) return;

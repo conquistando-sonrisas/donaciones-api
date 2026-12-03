@@ -1,10 +1,10 @@
 import { Type } from "class-transformer";
-import { IsDefined, IsNegative, IsNotEmpty, IsNumber, IsNumberString, IsString, ValidateNested } from "class-validator";
+import { IsDefined, IsNegative, IsNotEmpty, IsNumber, IsString, ValidateNested } from "class-validator";
 
 class NestedDataDto {
 
-  @IsDefined()
-  @IsNumberString()
+  @IsString()
+  @IsNotEmpty()
   id: string;
 }
 
@@ -25,9 +25,9 @@ export class MercadoPagoWebhookDto {
   @IsDefined()
   action: string;
 
+  // ID de la notificación, el ID del recurso viene en data.id
   @IsDefined()
-  @IsNumberString()
-  id: string;
+  id: number | string;
 }
 
 export class CreatePaymentWebhookSignaturesDto {
