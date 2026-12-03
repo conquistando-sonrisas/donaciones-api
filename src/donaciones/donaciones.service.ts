@@ -6,7 +6,7 @@ import { ConfigService } from '@nestjs/config';
 import { PreApprovalRequest, PreApprovalResponse } from 'mercadopago/dist/clients/preApproval/commonTypes';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Donador } from './entities/donador.entity';
-import { CancellationToken, DataSource, Repository } from 'typeorm';
+import { CancellationToken, DataSource, IsNull, Repository } from 'typeorm';
 import { CreateDonadorDto } from './dtos/create-donor.dto';
 import { Fiscal } from './entities/fiscal.entity';
 import { EncryptionService } from 'src/encryption/encryption.service';
@@ -199,6 +199,7 @@ export class DonacionesService {
     donacion.monto = donacionDetails.transaction_amount;
     donacion.donador = donador;
     donacion.type = type;
+    donacion.status = this.formatPaymentStatus(donacionDetails);
 
     const createdDonacion = await this.donacionesRepository.save(donacion);
     return {
@@ -210,9 +211,46 @@ export class DonacionesService {
 
 
   async getDonacionByPaymentId(paymentId: string) {
-    return this.donacionesRepository.findOneBy({
-      paymentId
+    return this.donacionesRepository.findOne({
+      where: { paymentId },
+      relations: { donador: true }
     });
+  }
+
+
+
+  isApproved(donacion: Donacion) {
+    return !!donacion.status?.startsWith('approved::');
+  }
+
+
+
+  /**
+   * Actualiza el status de una donación ya guardada.
+   * Regresa true solo si pasó de pendiente a aprobada con esta llamada.
+   */
+  async updateDonacionStatus(donacion: Donacion, payment: PaymentResponse) {
+    const previous = donacion.status;
+    const status = this.formatPaymentStatus(payment);
+    if (status === previous) return false;
+
+    // se condiciona al status anterior para que dos webhooks simultaneos no envien dos correos
+    const result = await this.donacionesRepository.update(
+      { id: donacion.id, status: previous ?? IsNull() },
+      { status }
+    );
+    if (result.affected !== 1) return false;
+
+    donacion.status = status;
+    // sin status anterior no se sabe si ya se envio el correo, asi que no se reenvia
+    const wasPending = /^(pending|in_process|authorized)::/.test(previous ?? '');
+    return wasPending && this.isApproved(donacion);
+  }
+
+
+
+  private formatPaymentStatus(payment: PaymentResponse) {
+    return `${payment.status}::${payment.status_detail}`;
   }
 
 

@@ -34,4 +34,8 @@ export class Donacion {
 
   @Column({ type: 'varchar', nullable: true })
   preapprovalId: string | null;
+
+  // `status::status_detail` de Mercado Pago, por ejemplo approved::accredited
+  @Column({ type: 'varchar', nullable: true, default: null })
+  status: string | null;
 }

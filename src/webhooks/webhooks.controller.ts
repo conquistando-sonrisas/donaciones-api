@@ -2,7 +2,8 @@ import { BadRequestException, Body, Controller, Headers, HttpCode, Logger, Param
 import { MercadoPagoWebhookGuard } from './mercado-pago-webhook.guard';
 import { DonacionesService } from 'src/donaciones/donaciones.service';
 import { MercadoPagoWebhookDto, CreatePaymentWebhookSignaturesDto } from './dtos/create-payment-webook.dto';
-import { PaymentResponse } from 'mercadopago/dist/clients/order/commonTypes';
+import { Donador } from 'src/donaciones/entities/donador.entity';
+import { Donacion } from 'src/donaciones/entities/donacion.entity';
 
 @Controller({
   path: 'webhooks',
@@ -28,22 +29,21 @@ export class WebhooksController {
     if (body.type === 'payment') {
       const paymentId = body.data.id;
       const existing = await this.donacionesService.getDonacionByPaymentId(paymentId);
+      const details = await this.donacionesService.getPaymentDetails(paymentId);
+      this.logger.log(`Pago ${paymentId}: ${details.status}::${details.status_detail}`);
 
       if (existing) {
+        const becameApproved = await this.donacionesService.updateDonacionStatus(existing, details);
+        if (becameApproved) {
+          this.sendThankYouEmail(existing.donador, existing);
+        }
         return;
       }
 
-      const details = await this.donacionesService.getPaymentDetails(paymentId);
-      this.logger.log(JSON.stringify(details, null, 2))
       const { donacion, donador } = await this.donacionesService.saveDonacion(donacionType, details);
-
-      setImmediate(async () => {
-        try {
-          await this.donacionesService.sendThankYouEmailForDonacion(donador, donacion);
-        } catch (e) {
-          this.logger.error(e);
-        }
-      })
+      if (this.donacionesService.isApproved(donacion)) {
+        this.sendThankYouEmail(donador, donacion);
+      }
 
       return;
     }
@@ -56,8 +56,8 @@ export class WebhooksController {
       if (existingRecurringDonacion.length > 0) return;
 
       const details = await this.donacionesService.getSuscriptionDetails(mercadoPagoPreapprovalId);
-      this.logger.log(JSON.stringify(details, null, 2));
-      
+      this.logger.log(`Suscripción ${mercadoPagoPreapprovalId}: ${details.status}`);
+
       const { recurring, donador } = await this.donacionesService.saveRecurringDonacion(details);
       setImmediate(async () => {
         try {
@@ -75,6 +75,18 @@ export class WebhooksController {
     }, null, 2));
 
     return;
+  }
+
+
+
+  private sendThankYouEmail(donador: Donador, donacion: Donacion) {
+    setImmediate(async () => {
+      try {
+        await this.donacionesService.sendThankYouEmailForDonacion(donador, donacion);
+      } catch (e) {
+        this.logger.error(e);
+      }
+    })
   }
 
 }
