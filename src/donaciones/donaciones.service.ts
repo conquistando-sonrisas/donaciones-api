@@ -18,7 +18,7 @@ import { ActionToken } from './entities/action-token.entity';
 import { addHours, endOfMonth, startOfMonth } from 'date-fns';
 import jsonwebtoken from 'jsonwebtoken'
 import { createReadStream, existsSync } from 'node:fs';
-import path, { basename } from 'node:path';
+import { basename } from 'node:path';
 
 
 @Injectable()
@@ -237,10 +237,13 @@ export class DonacionesService {
       to: donador.correo,
       from: this.configService.getOrThrow<string>('EMAIL_USER'),
       subject: '¡Muchas gracias por tu donación!',
-      template: path.join(__dirname, '..', 'templates', 'agradecimiento-donacion'),
+      template: 'agradecimiento-donacion',
       context: {
         to: donador.correo,
         nombre: donador.nombre,
+        imageUrl: this.configService.getOrThrow<string>('IMAGE_URL'),
+        phone: this.configService.getOrThrow<string>('CONTACT_PHONE'),
+        textMessage: encodeURIComponent('Hola, tengo una duda sobre mi donativo'),
         type: donacion.type === 'monthly' ? 'mensual' : 'única',
         monto: Intl.NumberFormat('es-MX', {
           style: 'currency',
@@ -276,7 +279,7 @@ export class DonacionesService {
       to: donador.correo,
       from: this.configService.getOrThrow<string>('EMAIL_USER'),
       subject: '¡Muchas gracias por registrarte como donador recurrente!',
-      template: path.join(__dirname, '..', 'templates', 'agradecimiento-donacion-recurring'),
+      template: 'agradecimiento-donacion-recurrente',
       context: {
         phone: this.configService.getOrThrow<string>('CONTACT_PHONE'),
         cancelToken: token,

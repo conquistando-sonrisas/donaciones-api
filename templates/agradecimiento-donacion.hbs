@@ -4,25 +4,289 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
   <title>Gracias por tu donativo | Conquistando Sonrisas A.C.</title>
+
+  <!-- Google Fonts: Lexend -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
-<body>
-  <h2>
-    ¡Hola {{nombre}}!
-  </h2>
+<body style="
+  margin: 0;
+  padding: 0;
+  background-color: #eef6fb;
+  font-family: 'Lexend', Arial, Helvetica, sans-serif;
+  color: #151633;
+">
 
-  <p>
-    Muchas gracias por tu donacion {{type}} por {{monto}}, con tu ayuda podremos seguir apoyando a muchos más
-    niños, niñas y adolescentes en su batalla contra el cáncer.
-  </p>
-  <p>
-    Sino también puedes mandarnos un mensaje por <a
-      href="https://wa.me/{{phone}}?text={{textMessage}}">WhatsApp</a>.
-  </p>
-  <caption>
-    Este correo fue enviado a {{to}} desde una cuenta automática que no recibe respuestas.
-  </caption>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+    style="background-color: #eef6fb; padding: 30px 15px;">
+
+    <tr>
+      <td align="center">
+
+        <!-- Contenedor principal -->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="
+            max-width: 600px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+          ">
+          <!-- Encabezado -->
+          <tr>
+            <td style="
+            background-color: #eef6fb;
+    padding: 30px 25px;
+  ">
+
+              <div style="
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    ">
+
+                <!-- Título a la izquierda -->
+                <div style="
+        flex: 1;
+        text-align: left;
+      ">
+                  <h1 style="
+          margin: 0;
+          color: #24376f;
+          font-family: 'Lexend', Arial, sans-serif;
+          font-size: 24px;
+          line-height: 1.4;
+          font-weight: 600;
+        ">
+                    ¡Gracias por ayudarnos a conquistar sonrisas!
+                  </h1>
+
+                  <p style="
+          margin: 12px 0 0;
+          color: #4f5f8b;
+          font-family: 'Lexend', Arial, sans-serif;
+          font-size: 14px;
+          line-height: 1.6;
+        ">
+                    Cada aportación hace la diferencia 💛
+                  </p>
+                </div>
+
+                <!-- Imagen a la derecha -->
+                <div style="
+        flex: 0 0 150px;
+        text-align: center;
+      ">
+                  <img src="{{imageUrl}}" alt="Conquikid de Conquistando Sonrisas" width="150" style="
+            display: block;
+            width: 150px;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto;
+            border: 0;
+          ">
+                </div>
+
+              </div>
+
+            </td>
+          </tr>
+
+          <!-- Separador amarillo -->
+          <tr>
+            <td style="
+            height: 5px; 
+            background-color: #f2c736;
+            font-size: 0;
+            line-height: 0;
+  ">
+              &nbsp;
+            </td>
+          </tr>
+
+
+          <!-- Contenido -->
+          <tr>
+            <td style="padding: 35px 30px 30px;">
+
+              <h2 style="
+                margin: 0 0 20px;
+                color: #24376f;
+                font-size: 22px;
+                font-weight: 600;
+              ">
+                ¡Hola {{nombre}}!
+              </h2>
+
+              <p style="
+                margin: 0 0 18px;
+                color: #151633;
+                font-size: 15px;
+                line-height: 1.8;
+              ">
+                De parte de todo el equipo de
+                <strong style="color: #24376f;">
+                  Conquistando Sonrisas A.C.
+                </strong>,
+                queremos agradecerte de corazón por tu generoso donativo
+                {{type}} de
+                <strong style="color: #24376f;">
+                  {{monto}}
+                </strong>.
+              </p>
+
+              <p style="
+                margin: 0 0 18px;
+                color: #151633;
+                font-size: 15px;
+                line-height: 1.8;
+              ">
+                Gracias a personas como tú, podemos continuar acompañando
+                y brindando apoyo a niños, niñas y adolescentes que enfrentan
+                una batalla contra el cáncer, así como a sus familias.
+              </p>
+
+              <p style="
+                margin: 0 0 20px;
+                color: #151633;
+                font-size: 15px;
+                line-height: 1.8;
+              ">
+                Tu generosidad se convierte en esperanza, acompañamiento
+                y sonrisas. Cada aportación cuenta y nos acerca a nuestra
+                misión de hacer más ligero este camino para quienes más lo necesitan.
+              </p>
+
+              <!-- Mensaje destacado -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="
+                  margin: 25px 0;
+                  background-color: #eef6fb;
+                  border-radius: 8px;
+                ">
+
+                <tr>
+                  <td style="
+                    padding: 22px 18px;
+                    border-left: 4px solid #f2c736;
+                  ">
+
+                    <p style="
+                      margin: 0;
+                      color: #24376f;
+                      font-size: 16px;
+                      line-height: 1.7;
+                      font-weight: 600;
+                      text-align: center;
+                    ">
+                      ¡Gracias por ser parte de esta gran familia
+                      y ayudarnos a seguir conquistando sonrisas!
+                    </p>
+
+                    <p style="
+                      margin: 10px 0 0;
+                      text-align: center;
+                      color: #a28425;
+                      font-size: 20px;
+                    ">
+                      💛
+                    </p>
+
+                  </td>
+                </tr>
+              </table>
+
+              <p style="
+                margin: 0 0 25px;
+                color: #151633;
+                font-size: 15px;
+                line-height: 1.8;
+              ">
+                Si tienes alguna duda o deseas ponerte en contacto con nosotros,
+                estaremos encantados de atenderte.
+              </p>
+
+              <!-- Botón WhatsApp -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"
+                style="margin: 0 auto 30px;">
+
+                <tr>
+                  <td align="center" bgcolor="#25D366" style="border-radius: 6px;">
+
+                    <a href="https://wa.me/{{phone}}?text={{textMessage}}" target="_blank" style="
+                        display: inline-block;
+                        padding: 14px 28px;
+                        color: #ffffff;
+                        text-decoration: none;
+                        font-size: 15px;
+                        font-weight: 600;
+                      ">
+                      Contáctanos por WhatsApp
+                    </a>
+
+                  </td>
+                </tr>
+              </table>
+
+              <p style="
+                margin: 0;
+                color: #151633;
+                font-size: 15px;
+                line-height: 1.7;
+              ">
+                Con cariño y gratitud,
+              </p>
+
+              <p style="
+                margin: 8px 0 0;
+                color: #24376f;
+                font-size: 16px;
+                font-weight: 600;
+              ">
+                Equipo de Conquistando Sonrisas A.C.
+              </p>
+
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td align="center" style="
+              background-color: #eef6fb;
+              padding: 25px 20px;
+              border-top: 1px solid #dcebf5;
+            ">
+
+              <p style="
+                margin: 0 0 10px;
+                color: #24376f;
+                font-size: 12px;
+                line-height: 1.7;
+              ">
+                Este correo fue enviado a {{to}} desde una cuenta automática
+                que no recibe respuestas.
+              </p>
+
+              <p style="
+                margin: 0;
+                color: #4f5f8b;
+                font-size: 12px;
+              ">
+                Conquistando Sonrisas A.C.
+              </p>
+
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
 </body>
 
 </html>
